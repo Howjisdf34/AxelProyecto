@@ -1,0 +1,52 @@
+@startuml
+class AlmacenMuseo {
+    clave : string
+    validar : Function
+    identificar : Function
+    +leer() : ResultadoLectura
+    +guardar(registros : Array)
+}
+class ResultadoLectura <<objeto literal>> {
+    registros : Array
+    corrupto : boolean
+}
+class Obra <<objeto literal>> {
+    id : string
+    titulo : string
+    categoria : string
+    texto : string
+    tarjeta : HTMLElement
+    boton : HTMLButtonElement
+}
+class Visita <<objeto literal>> {
+    id : string
+    nombre : string
+    correo : string
+    fecha : string
+    personas : number
+}
+class museo_js <<módulo>> {
+    obras : Obra[]
+    favoritos : string[]
+    visitas : Visita[]
+    mostrarCatalogo()
+    alternarFavorito(obra : Obra)
+    guardarVisita(evento)
+    mostrarHistorial()
+    actualizarEstadisticas()
+}
+class Storage <<API del navegador>> {
+    +getItem(clave)
+    +setItem(clave, valor)
+}
+museo_js --> "2" AlmacenMuseo : favoritos y visitas
+museo_js --> "0..*" Obra
+museo_js --> "0..*" Visita
+museo_js ..> Storage : persistir modo de vista
+AlmacenMuseo ..> ResultadoLectura
+AlmacenMuseo ..> Storage : localStorage
+note bottom of AlmacenMuseo
+    museo_favoritos guarda IDs de Obra.
+    museo_visitas guarda objetos Visita.
+end note
+@enduml

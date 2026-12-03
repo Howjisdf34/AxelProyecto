@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Arte - Axel Emanuel Rodríguez</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="museo.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Galería de Arte</h1>
+        <p>Axel Emanuel Rodríguez</p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#artistas">Artistas</a>
+        <a href="#obras">Obras</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#visitas">Planificar visita</a>
+        <a href="#historial">Historial</a>
+    </nav>
+
+    <main>
+
+        <!-- INICIO -->
+        <section id="inicio">
+            <h2>Bienvenidos a mi galería</h2>
+            <p>
+                En esta página conoceremos algunos artistas
+                famosos, sus obras de arte y una pequeña
+                explicación sobre cada una.
+            </p>
+
+            <div class="herramientas">
+                <h3>Personaliza tu visita</h3>
+                <button id="btnColor" type="button">Cambiar fondo</button>
+                <button id="btnModo" type="button">Modo oscuro</button>
+            </div>
+        </section>
+
+        <!-- ARTISTAS -->
+        <section id="artistas">
+            <h2>Artistas famosos</h2>
+            <p>Estos son algunos artistas reconocidos:</p>
+
+            <ul>
+                <li>Leonardo da Vinci</li>
+                <li>Vincent van Gogh</li>
+                <li>Edvard Munch</li>
+            </ul>
+        </section>
+
+        <!-- OBRAS -->
+        <section id="obras">
+            <h2>Obras de arte</h2>
+
+            <div class="controles-catalogo">
+                <div>
+                    <label for="buscarObra">Buscar por obra, artista o descripción</label>
+                    <input id="buscarObra" type="search" placeholder="Ej. Van Gogh">
+                </div>
+                <div>
+                    <label for="categoriaObra">Categoría</label>
+                    <select id="categoriaObra">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <button id="verFavoritos" type="button" aria-pressed="false" aria-controls="catalogo">
+                    Ver solo favoritos (<span id="totalFavoritos">0</span>)
+                </button>
+            </div>
+            <p id="estadoCatalogo" role="status"></p>
+            <p id="estadoFavoritos" role="status"></p>
+
+            <div id="catalogo" class="galeria-obras">
+
+                <article data-obra="mona-lisa" data-artista="Leonardo da Vinci" data-categoria="Retrato">
+                    <h3>La Mona Lisa</h3>
+                    <img src="img/monalisa.jpg" alt="La Mona Lisa">
+                    <p>
+                        Pintura realizada por Leonardo da Vinci.
+                        Es famosa por la sonrisa de la mujer.
+                    </p>
+                    <p class="categoria-obra">Retrato</p>
+                    <button class="favorito" type="button" aria-label="Agregar a favoritos: La Mona Lisa">Agregar a favoritos</button>
+                </article>
+
+                <article data-obra="noche-estrellada" data-artista="Vincent van Gogh" data-categoria="Paisaje">
+                    <h3>La noche estrellada</h3>
+                    <img src="img/noche-estrellada.jpg"
+                         alt="La noche estrellada">
+                    <p>
+                        Pintura de Vincent van Gogh que representa
+                        un paisaje nocturno con muchas estrellas.
+                    </p>
+                    <p class="categoria-obra">Paisaje</p>
+                    <button class="favorito" type="button" aria-label="Agregar a favoritos: La noche estrellada">Agregar a favoritos</button>
+                </article>
+
+                <article data-obra="el-grito" data-artista="Edvard Munch" data-categoria="Escena simbólica">
+                    <h3>El grito</h3>
+                    <img src="img/grito.jpg" alt="El grito">
+                    <p>
+                        Obra de Edvard Munch que representa
+                        sentimientos de angustia y miedo.
+                    </p>
+                    <p class="categoria-obra">Escena simbólica</p>
+                    <button class="favorito" type="button" aria-label="Agregar a favoritos: El grito">Agregar a favoritos</button>
+                </article>
+
+            </div>
+
+            <!-- CONTADOR -->
+            <div class="contador-arte">
+                <h3>¿Te gusta nuestra galería?</h3>
+                <p>Likes de la galería:</p>
+
+                <p id="numeroLikes">0</p>
+
+                <button id="sumarLike" type="button">Me gusta +</button>
+                <button id="restarLike" type="button">Quitar like -</button>
+            </div>
+
+            <!-- TABLA -->
+            <h2>Información de las obras</h2>
+
+            <button id="btnTabla" type="button">
+                Ocultar información
+            </button>
+
+            <div id="tablaObras" class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Obra</th>
+                            <th>Artista</th>
+                            <th>Año</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Mona Lisa</td>
+                            <td>Leonardo da Vinci</td>
+                            <td>1503-1519</td>
+                        </tr>
+
+                        <tr>
+                            <td>La noche estrellada</td>
+                            <td>Vincent van Gogh</td>
+                            <td>1889</td>
+                        </tr>
+
+                        <tr>
+                            <td>El grito</td>
+                            <td>Edvard Munch</td>
+                            <td>1893</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CAMBIO DE IMAGEN -->
+            <div class="obra-destacada">
+                <h2>Obra destacada</h2>
+
+                <h3 id="tituloDestacado">La Mona Lisa</h3>
+
+                <img
+                    id="imagenDestacada"
+                    src="img/monalisa.jpg"
+                    alt="La Mona Lisa">
+
+                <p>Descubre otras obras de nuestra galería.</p>
+
+                <button id="btnImagen" type="button">
+                    Siguiente obra
+                </button>
+            </div>
+
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Escribe tus datos y tu mensaje.</p>
+
+            <form id="formularioContacto" novalidate>
+
+                <label for="nombre">Nombre:</label>
+                <input
+                    type="text"
+                    id="nombre"
+                    placeholder="Escribe tu nombre"
+                    maxlength="60">
+
+                <label for="correo">Correo electrónico:</label>
+                <input
+                    type="email"
+                    id="correo"
+                    placeholder="ejemplo@correo.com">
+
+                <label for="mensaje">Mensaje:</label>
+                <textarea
+                    id="mensaje"
+                    rows="4"
+                    placeholder="Escribe tu mensaje"></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+
+            <p id="resultadoFormulario"
+            role="status"
+            aria-live="polite"></p>
+        </section>
+
+        <section id="visitas">
+            <h2>Planificar una visita</h2>
+            <p>Guarda un plan personal en este navegador. No es una reserva oficial y los datos no se envían.</p>
+            <form id="formularioVisita" novalidate>
+                <div class="campos-visita">
+                    <div>
+                        <label for="nombreVisita">Nombre</label>
+                        <input id="nombreVisita" autocomplete="name" required maxlength="60" aria-describedby="errorNombreVisita">
+                        <span id="errorNombreVisita" class="error-campo"></span>
+                    </div>
+                    <div>
+                        <label for="correoVisita">Correo electrónico</label>
+                        <input id="correoVisita" type="email" autocomplete="email" required maxlength="254" aria-describedby="errorCorreoVisita">
+                        <span id="errorCorreoVisita" class="error-campo"></span>
+                    </div>
+                    <div>
+                        <label for="fechaVisita">Fecha de visita</label>
+                        <input id="fechaVisita" type="date" required aria-describedby="errorFechaVisita">
+                        <span id="errorFechaVisita" class="error-campo"></span>
+                    </div>
+                    <div>
+                        <label for="personasVisita">Cantidad de personas</label>
+                        <input id="personasVisita" type="number" inputmode="numeric" min="1" step="1" required aria-describedby="errorPersonasVisita">
+                        <span id="errorPersonasVisita" class="error-campo"></span>
+                    </div>
+                </div>
+                <button type="submit">Guardar plan de visita</button>
+            </form>
+            <p id="estadoVisita" role="status"></p>
+        </section>
+
+        <section id="historial">
+            <h2 id="tituloHistorial" tabindex="-1">Historial de visitas</h2>
+            <p id="estadoHistorial" role="status"></p>
+            <p id="historialVacio">Todavía no hay planes de visita.</p>
+            <ul id="listaVisitas" class="lista-visitas"></ul>
+        </section>
+
+        <section id="estadisticas">
+            <h2>Estadísticas</h2>
+            <dl class="estadisticas">
+                <div><dt>Planes registrados</dt><dd id="totalVisitas">0</dd></div>
+                <div><dt>Visitantes previstos</dt><dd id="totalVisitantes">0</dd></div>
+                <div><dt>Obras favoritas</dt><dd id="totalFavoritosPanel">0</dd></div>
+            </dl>
+        </section>
+
+        <dialog id="confirmarBaja" aria-labelledby="tituloBaja" aria-describedby="detalleBaja">
+            <h2 id="tituloBaja">Eliminar plan de visita</h2>
+            <p id="detalleBaja"></p>
+            <form method="dialog">
+                <button value="cancelar" autofocus>Cancelar</button>
+                <button value="eliminar">Eliminar</button>
+            </form>
+        </dialog>
+    </main>
+
+    <footer>
+        <p>Galería de Arte - Axel Emanuel Rodríguez</p>
+        <p>Proyecto escolar 2026</p>
+        <p>
+            <a href="https://artsandculture.google.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+                Conocer más sobre el arte
+            </a>
+        </p>
+    </footer>
+
+</body>
+</html>

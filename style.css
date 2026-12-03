@@ -1,0 +1,445 @@
+
+/* ESTILOS GENERALES */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #b2a8a8;
+    color: #333;
+    transition: background-color 0.4s, color 0.4s;
+}
+
+header {
+    background-color: #288cb3;
+    color: rgb(254, 254, 254);
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background-color: #dddddd;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: blue;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+}
+
+section {
+    background-color: white;
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #ddd;
+}
+
+article {
+    margin-bottom: 25px;
+}
+
+img {
+    width: 250px;
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+/* GALERÍA */
+
+.galeria-obras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.galeria-obras article {
+    text-align: center;
+    padding: 10px;
+}
+
+.galeria-obras img {
+    width: 100%;
+    max-width: 250px;
+    height: 180px;
+    object-fit: contain;
+}
+
+/* TABLA */
+
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+/* FORMULARIO */
+
+input, textarea {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 8px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+/* BOTONES */
+
+button {
+    background-color: #34495e;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #13e210;
+}
+
+/* PERSONALIZACIÓN */
+
+.herramientas {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}
+
+.herramientas button {
+    margin: 5px;
+}
+
+/* CONTADOR DE LIKES */
+
+.contador-arte {
+    text-align: center;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+#numeroLikes {
+    font-size: 35px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+/* OBRA DESTACADA */
+
+.obra-destacada {
+    text-align: center;
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+}
+
+.obra-destacada img {
+    width: 250px;
+    height: 220px;
+    object-fit: contain;
+    transition: opacity 0.4s ease;
+}
+
+/* MENSAJE DEL FORMULARIO */
+
+#resultadoFormulario {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* MODO OSCURO */
+
+body.dark {
+    background-color: #181818;
+    color: white;
+}
+
+body.dark section {
+    background-color: #292929;
+    color: white;
+    border-color: #444;
+    box-shadow: none;
+}
+
+body.dark nav {
+    background-color: #333;
+}
+
+body.dark nav a {
+    color: white;
+}
+
+body.dark .herramientas,
+body.dark .contador-arte,
+body.dark .obra-destacada {
+    background-color: #404040;
+    color: white;
+}
+
+body.dark #numeroLikes {
+    color: #ffffff;
+}
+
+body.dark th,
+body.dark td {
+    border-color: #aaa;
+}
+
+body.dark input,
+body.dark textarea {
+    background-color: #383838;
+    color: white;
+    border: 1px solid #777;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #ccc;
+}
+
+body.dark button {
+    background-color: #6654a4;
+    color: white;
+}
+
+body.dark button:hover {
+    background-color: #8976cb;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #34495e;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+footer a {
+    color: white;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    section {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .galeria-obras {
+        grid-template-columns: 1fr;
+    }
+
+    .herramientas button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .obra-destacada img {
+        max-width: 100%;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    input, textarea {
+        max-width: 100%;
+    }
+}
+
+/* CATÁLOGO Y PLANIFICACIÓN */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+}
+
+nav a {
+    margin: 0;
+    padding: 8px 4px;
+}
+
+:focus-visible {
+    outline: 3px solid #146788;
+    outline-offset: 3px;
+}
+
+body.dark :focus-visible {
+    outline-color: #a5e4fa;
+}
+
+button:hover {
+    color: #172317;
+}
+
+.controles-catalogo,
+.campos-visita,
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+}
+
+.controles-catalogo {
+    align-items: end;
+}
+
+.controles-catalogo input,
+.controles-catalogo select,
+.campos-visita input {
+    margin: 6px 0 0;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 40px;
+    font: inherit;
+}
+
+.controles-catalogo select {
+    padding: 8px;
+}
+
+body.dark select {
+    background-color: #383838;
+    color: white;
+    border: 1px solid #777;
+}
+
+button[aria-pressed="true"],
+button.es-favorita {
+    background-color: #146788;
+    color: white;
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.categoria-obra {
+    font-weight: bold;
+}
+
+[role="status"]:empty {
+    margin: 0;
+}
+
+.campos-visita {
+    margin: 16px 0;
+}
+
+.error-campo {
+    display: block;
+    margin-top: 4px;
+    color: #971e20;
+}
+
+body.dark .error-campo {
+    color: #ffb4b4;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid #bd4040;
+}
+
+.lista-visitas {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-visitas li,
+.estadisticas div {
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    padding: 14px;
+    overflow-wrap: anywhere;
+}
+
+body.dark .lista-visitas li,
+body.dark .estadisticas div {
+    background-color: #404040;
+}
+
+.lista-visitas li + li {
+    margin-top: 10px;
+}
+
+.lista-visitas p {
+    margin: 6px 0;
+}
+
+.lista-visitas button {
+    margin-top: 6px;
+}
+
+.estadisticas dd {
+    margin: 6px 0 0;
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+#confirmarBaja {
+    box-sizing: border-box;
+    max-width: min(420px, calc(100% - 32px));
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#confirmarBaja::backdrop {
+    background-color: rgb(0 0 0 / 55%);
+}
+
+#confirmarBaja form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.dark #confirmarBaja {
+    background-color: #292929;
+    color: white;
+    border-color: #777;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        margin: 0;
+    }
+
+    .herramientas button {
+        max-width: calc(100% - 10px);
+    }
+}

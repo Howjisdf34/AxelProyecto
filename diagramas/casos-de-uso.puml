@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor Visitante
+rectangle "Galería de Arte" {
+    usecase "Consultar catálogo" as Catalogo
+    usecase "Buscar obras" as Buscar
+    usecase "Filtrar por categoría" as Filtrar
+    usecase "Consultar solo favoritos" as Vista
+    usecase "Agregar o quitar favorito" as Favorito
+    usecase "Planificar visita" as Plan
+    usecase "Validar datos de visita" as Validar
+    usecase "Consultar historial" as Historial
+    usecase "Eliminar plan" as Baja
+    usecase "Confirmar eliminación" as Confirmar
+    usecase "Consultar estadísticas" as Estadisticas
+    usecase "Personalizar apariencia" as Apariencia
+    usecase "Consultar información y obra destacada" as Informacion
+    usecase "Dar o quitar like" as Likes
+    usecase "Usar formulario de contacto" as Contacto
+}
+Visitante -- Catalogo
+Visitante -- Favorito
+Visitante -- Plan
+Visitante -- Historial
+Visitante -- Estadisticas
+Visitante -- Apariencia
+Visitante -- Informacion
+Visitante -- Likes
+Visitante -- Contacto
+Buscar ..> Catalogo : <<extend>>
+Filtrar ..> Catalogo : <<extend>>
+Vista ..> Catalogo : <<extend>>
+Baja ..> Historial : <<extend>>
+Plan --> Validar : <<include>>
+Baja --> Confirmar : <<include>>
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+start
+:Completar nombre, correo, fecha y personas;
+:Seleccionar Guardar plan de visita;
+:Validar campos con la fecha local actual;
+while (¿Hay campos inválidos?) is (sí)
+    :Indicar los errores y enfocar el primer campo inválido;
+    :Corregir y volver a enviar;
+    :Validar campos con la fecha local actual;
+endwhile (no)
+:Leer museo_visitas y recuperar registros válidos;
+if (¿Se pudo leer?) then (sí)
+    :Generar un ID único y construir el plan;
+    :Intentar guardar la lista con el nuevo plan;
+    if (¿Se guardó?) then (sí)
+        :Limpiar formulario y anunciar el alta;
+        :Actualizar historial y estadísticas;
+    else (no)
+        :Mostrar error y conservar el formulario;
+    endif
+else (no)
+    :Mostrar error y conservar el formulario;
+endif
+stop
+@enduml
